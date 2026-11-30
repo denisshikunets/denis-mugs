@@ -56,13 +56,13 @@ dialog::backdrop{background:rgba(5,12,9,.72)}
 .lb .note{color:var(--ink);margin-top:10px}
 .close{margin-top:auto;align-self:flex-start;font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 16px;cursor:pointer}
 @media (max-width:640px){.lb{grid-template-columns:1fr}.lb .ph{min-height:0;aspect-ratio:1}}
-footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:.85rem}
+
 </style>
 </head>
 <body>
 <header>
-  <h1>Чашки Starbucks</h1>
-  <p class="sub">Моя коллекция: серии, города, годы.</p>
+  <h1>Starbucks Mugs</h1>
+  <p class="sub">My collection: series, cities, countries.</p>
   <div class="stats" id="stats" role="group" aria-label="Регионы"></div>
   <div class="tools">
     <input type="search" id="q" placeholder="Поиск по названию, стране, заметкам" aria-label="Поиск">
@@ -73,7 +73,6 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
   <p id="count"></p>
   <div class="grid" id="grid"></div>
 </main>
-<footer>Фото лежат в папке <code>images/</code>, данные ниже в массиве <code>MUGS</code> в этом файле.</footer>
 
 <dialog id="dlg" aria-label="Чашка"></dialog>
 
@@ -92,11 +91,14 @@ const SERIES = {
    Сумма по региону = длина массива, общая сумма считается сама. */
 const COLLECTION = {
   Europe: [
-    { name: "Netherlands", series: "You Are Here", country: "Netherlands", photo: "netherlands.webp", note: "" },
+    { name: "England", series: "You Are Here", country: "England", photo: "england.webp", note: "" },
+    { name: "France", series: "You Are Here", country: "France", photo: "france.webp", note: "" },
     { name: "Stuttgart", series: "You Are Here",  country: "Germany", photo: "istanbul.webp",     note: "" },
+    { name: "Netherlands", series: "You Are Here", country: "Netherlands", photo: "netherlands.webp", note: "" },
     { name: "Warsaw", series: "You Are Here", country: "Poland",  photo: "winter-holiday.webp", note: "" }
 ],
   Asia: [
+    { name: "Abu Dhabi",      series: "You Are Here",  country: "UAE", photo: "abu-dhabi.webp", note: "" },
     { name: "Qatar",      series: "You Are Here",  country: "Qatar", photo: "qatar.webp", note: "" }
   ],
   America: [
