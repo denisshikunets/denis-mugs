@@ -59,11 +59,6 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
   <p class="sub">Моя коллекция: серии, города, годы.</p>
   <div class="tools">
     <input type="search" id="q" placeholder="Поиск по названию, стране, заметкам" aria-label="Поиск">
-    <select id="sort" aria-label="Сортировка">
-      <option value="name">По названию</option>
-      <option value="year-desc">Сначала новые</option>
-      <option value="year-asc">Сначала старые</option>
-    </select>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Серии"></div>
 </header>
@@ -71,21 +66,22 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
   <p id="count"></p>
   <div class="grid" id="grid"></div>
 </main>
-<footer>Фото лежат в папке <code>img/</code>, данные ниже в массиве <code>MUGS</code> в этом файле.</footer>
+<footer>Фото лежат в папке <code>images/</code>, данные ниже в массиве <code>MUGS</code> в этом файле.</footer>
 
 <dialog id="dlg" aria-label="Чашка"></dialog>
 
 <script>
 /* ===== ДАННЫЕ: добавляй чашки сюда =====
-   photo: имя файла в папке img/ (если файла нет, покажется заглушка)
-   Поля series, country, year, note необязательны. */
+   series: одна из трёх серий (см. SERIES)
+   photo: путь внутри папки images/, например "being-there/australia-australia.webp"
+   (если файла нет, покажется заглушка). country и note необязательны. */
+const SERIES = ["You Are Here", "Being There", "Christmas"];
+
 const MUGS = [
-  { name: "Paris",           series: "You Are Here", country: "Australia",  year: 2026, photo: "images/being-there/australia-australia.webp",   note: "" },
-  { name: "Warsaw",          series: "You Are Here", country: "Польша",   year: 2019, photo: "warsaw.webp",  note: "" },
-  { name: "Istanbul",        series: "Been There",   country: "Турция",   year: 2021, photo: "istanbul.webp", note: "" },
-  { name: "Siren Classic",   series: "Global Icon",  country: "",         year: 2016, photo: "siren.webp",   note: "Первая в коллекции" },
-  { name: "Winter Holiday",  series: "Seasonal",     country: "",         year: 2022, photo: "winter22.webp", note: "" },
-  { name: "Tokyo Sakura",    series: "Seasonal",     country: "Япония",   year: 2023, photo: "sakura.webp",  note: "" }
+  { name: "Australia",      series: "Being There",  country: "Австралия", photo: "being-there/australia-australia.webp", note: "" },
+  { name: "Warsaw",         series: "You Are Here", country: "Польша",    photo: "you-are-here/warsaw.webp",             note: "" },
+  { name: "Istanbul",       series: "Being There",  country: "Турция",    photo: "being-there/istanbul.webp",            note: "" },
+  { name: "Winter Holiday", series: "Christmas",    country: "",          photo: "christmas/winter-holiday.webp",        note: "" }
 ];
 
 const $ = s => document.querySelector(s);
@@ -98,13 +94,13 @@ const PLACEHOLDER = "data:image/svg+xml;utf8," + encodeURIComponent(
 function img(m){
   const i = new Image();
   i.alt = m.name; i.loading = "lazy"; i.decoding = "async";
-  i.src = m.photo ? "img/" + m.photo : PLACEHOLDER;
+  i.src = m.photo ? "images/" + m.photo : PLACEHOLDER;
   i.onerror = () => { i.onerror = null; i.src = PLACEHOLDER; };
   return i;
 }
 
 function buildChips(){
-  const series = ["Все", ...new Set(MUGS.map(m => m.series).filter(Boolean))];
+  const series = ["Все", ...SERIES];
   chips.innerHTML = "";
   series.forEach(s => {
     const b = document.createElement("button");
@@ -117,14 +113,10 @@ function buildChips(){
 
 function render(){
   const q = $("#q").value.trim().toLowerCase();
-  const sort = $("#sort").value;
   let list = MUGS.filter(m =>
     (activeSeries === "Все" || m.series === activeSeries) &&
     (!q || [m.name, m.series, m.country, m.note].join(" ").toLowerCase().includes(q)));
-  list.sort((a, b) =>
-    sort === "year-desc" ? (b.year||0) - (a.year||0) :
-    sort === "year-asc"  ? (a.year||9999) - (b.year||9999) :
-    a.name.localeCompare(b.name));
+  list.sort((a, b) => a.name.localeCompare(b.name));
   grid.innerHTML = "";
   $("#count").textContent = "Чашек: " + list.length + " из " + MUGS.length;
   if (!list.length){ grid.innerHTML = '<p class="empty">Ничего не найдено. Сбрось поиск или выбери другую серию.</p>'; return; }
@@ -135,7 +127,7 @@ function render(){
     const meta = document.createElement("div"); meta.className = "meta";
     meta.innerHTML = '<p class="name"></p><p class="info"></p>';
     meta.children[0].textContent = m.name;
-    meta.children[1].textContent = [m.series, m.year].filter(Boolean).join(", ");
+    meta.children[1].textContent = [m.series, m.country].filter(Boolean).join(", ");
     c.append(ph, meta);
     c.onclick = () => open(m);
     grid.append(c);
@@ -150,7 +142,7 @@ function open(m){
   const t = document.createElement("div"); t.className = "txt";
   const h = document.createElement("h2"); h.textContent = m.name;
   t.append(h);
-  [["Серия", m.series], ["Страна", m.country], ["Год", m.year]].forEach(([k, v]) => {
+  [["Серия", m.series], ["Страна", m.country]].forEach(([k, v]) => {
     if (!v) return;
     const p = document.createElement("p"); p.textContent = k + ": " + v; t.append(p);
   });
@@ -164,7 +156,6 @@ function open(m){
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
 $("#q").addEventListener("input", render);
-$("#sort").addEventListener("change", render);
 buildChips(); render();
 </script>
 </body>
