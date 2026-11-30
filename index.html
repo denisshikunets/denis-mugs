@@ -30,6 +30,12 @@ input[type=search]{flex:1 1 220px;min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
 .chip{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:22px 0 4px}
+.stat{font:inherit;color:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.stat b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.stat span{color:var(--muted);font-size:.9rem}
+.stat[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.stat[aria-pressed=true] span{color:inherit}
 #count{color:var(--muted);font-size:.92rem;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;padding-bottom:64px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column}
@@ -57,6 +63,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
 <header>
   <h1>Чашки Starbucks</h1>
   <p class="sub">Моя коллекция: серии, города, годы.</p>
+  <div class="stats" id="stats" role="group" aria-label="Регионы"></div>
   <div class="tools">
     <input type="search" id="q" placeholder="Поиск по названию, стране, заметкам" aria-label="Поиск">
   </div>
@@ -66,7 +73,6 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
   <p id="count"></p>
   <div class="grid" id="grid"></div>
 </main>
-<footer>Фото лежат в папке <code>images/</code>, данные ниже в массиве <code>MUGS</code> в этом файле.</footer>
 
 <dialog id="dlg" aria-label="Чашка"></dialog>
 
@@ -77,16 +83,31 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
    (если файла нет, покажется заглушка). country и note необязательны. */
 const SERIES = ["You Are Here", "Being There", "Christmas"];
 
-const MUGS = [
-  { name: "Australia",      series: "Being There",  country: "Австралия", photo: "being-there/australia-australia.webp", note: "" },
-  { name: "Warsaw",         series: "You Are Here", country: "Польша",    photo: "you-are-here/warsaw.webp",             note: "" },
-  { name: "Istanbul",       series: "Being There",  country: "Турция",    photo: "being-there/istanbul.webp",            note: "" },
-  { name: "Winter Holiday", series: "Christmas",    country: "",          photo: "christmas/winter-holiday.webp",        note: "" }
-];
+/* Четыре региона, в каждом свой массив чашек.
+   Сумма по региону = длина массива, общая сумма считается сама. */
+const COLLECTION = {
+  Europe: [
+    { name: "Netherlands", series: "You Are Here", country: "Netherlands", photo: "you-are-here/netherlands.webp", note: "" },
+    { name: "Stuttgart", series: "You Are Here",  country: "Germany", photo: "being-there/istanbul.webp",     note: "" },
+    { name: "Warsaw", series: "You Are Here", country: "Poland",  photo: "christmas/winter-holiday.webp", note: "" }
+  ],
+  Asia: [
+    { name: "Qatar", series: "You Are Here", country: "Qatar", photo: "you-are-here/warsaw.webp",      note: "" },
+  ],
+  America: [],
+  Australia: [
+    { name: "Australia",      series: "Being There",  country: "Австралия", photo: "being-there/australia-australia.webp", note: "" }
+  ]
+};
+
+
+
+// плоский список, в каждую чашку добавляется её регион
+const MUGS = Object.entries(COLLECTION).flatMap(([region, list]) => list.map(m => ({ ...m, region })));
 
 const $ = s => document.querySelector(s);
 const grid = $("#grid"), chips = $("#chips"), dlg = $("#dlg");
-let activeSeries = "Все";
+let activeSeries = "Все", activeRegion = "Все";
 
 const PLACEHOLDER = "data:image/svg+xml;utf8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="none" stroke="#8aa397" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 38h38v22a14 14 0 0 1-14 14H42a14 14 0 0 1-14-14z"/><path d="M66 44h6a8 8 0 0 1 0 16h-6"/><path d="M40 28c0-4 4-4 4-8M52 28c0-4 4-4 4-8"/></g></svg>');
@@ -97,6 +118,22 @@ function img(m){
   i.src = m.photo ? "images/" + m.photo : PLACEHOLDER;
   i.onerror = () => { i.onerror = null; i.src = PLACEHOLDER; };
   return i;
+}
+
+function buildStats(){
+  const stats = $("#stats");
+  stats.innerHTML = "";
+  const items = [["Все", MUGS.length], ...Object.entries(COLLECTION).map(([r, l]) => [r, l.length])];
+  items.forEach(([label, n]) => {
+    const b = document.createElement("button");
+    b.className = "stat"; b.type = "button";
+    b.innerHTML = "<b></b><span></span>";
+    b.children[0].textContent = n;
+    b.children[1].textContent = label === "Все" ? "Всего" : label;
+    b.setAttribute("aria-pressed", label === activeRegion);
+    b.onclick = () => { activeRegion = label; buildStats(); render(); };
+    stats.append(b);
+  });
 }
 
 function buildChips(){
@@ -115,7 +152,8 @@ function render(){
   const q = $("#q").value.trim().toLowerCase();
   let list = MUGS.filter(m =>
     (activeSeries === "Все" || m.series === activeSeries) &&
-    (!q || [m.name, m.series, m.country, m.note].join(" ").toLowerCase().includes(q)));
+    (activeRegion === "Все" || m.region === activeRegion) &&
+    (!q || [m.name, m.series, m.region, m.country, m.note].join(" ").toLowerCase().includes(q)));
   list.sort((a, b) => a.name.localeCompare(b.name));
   grid.innerHTML = "";
   $("#count").textContent = "Чашек: " + list.length + " из " + MUGS.length;
@@ -156,7 +194,7 @@ function open(m){
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
 $("#q").addEventListener("input", render);
-buildChips(); render();
+buildStats(); buildChips(); render();
 </script>
 </body>
 </html>
