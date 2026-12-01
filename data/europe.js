@@ -52,7 +52,14 @@ MUGS_DATA.Europe = [
   { name: "Leipzig", series: "You Are Here", country: "Germany", photo: "leipzig.webp", note: "" },
   { name: "Munchen", series: "You Are Here", country: "Germany", photo: "munchen.webp", note: "" },
   { name: "Nurnberg", series: "You Are Here", country: "Germany", photo: "nurnberg.webp", note: "" },
-  { name: "Stuttgart", series: "You Are Here", country: "Germany", photo: "stuttgart.webp", note: "" },
+  { 
+    name: "Stuttgart", series: "You Are Here", country: "Germany", photo: "stuttgart.webp", 
+    note: [
+      "New Castle – built between 1746 and 1807",
+      "Schlossplatzspringbrunnen – two fountains in front of Schlossplatz (square)",
+      "Cannstatter Volksfest – autumn fair (beer-fest and funfair) – lasting for three weeks from late September to early October",
+    ]
+  },
 
   /* greece */
   { name: "Athens", series: "You Are Here", country: "Greece", photo: "athens.webp", note: "" },
