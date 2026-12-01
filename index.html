@@ -54,6 +54,8 @@ dialog::backdrop{background:rgba(5,12,9,.72)}
 .lb h2{margin:0 0 6px;font-size:1.7rem;letter-spacing:-.02em;line-height:1.1}
 .lb p{margin:0;color:var(--muted)}
 .lb .note{color:var(--ink);margin-top:10px}
+.lb ul.note{padding-left:1.2em;margin-bottom:0}
+.lb ul.note li{margin-bottom:4px}
 .close{margin-top:auto;align-self:flex-start;font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 16px;cursor:pointer}
 @media (max-width:640px){.lb{grid-template-columns:1fr}.lb .ph{min-height:0;aspect-ratio:1}}
 
@@ -76,69 +78,26 @@ dialog::backdrop{background:rgba(5,12,9,.72)}
 
 <dialog id="dlg" aria-label="Чашка"></dialog>
 
+<!-- данные: каждый файл кладёт свой регион в MUGS_DATA -->
+<script src="data/europe.js"></script>
+<script src="data/asia.js"></script>
+<script src="data/america.js"></script>
+<script src="data/australia.js"></script>
+
 <script>
-/* ===== ДАННЫЕ: добавляй чашки сюда =====
-   series: одна из трёх серий (см. SERIES)
-   photo: только имя файла, папка подставляется по серии: images/<папка серии>/<photo>
-   (если файла нет, покажется заглушка). country и note необязательны. */
+/* ===== НАСТРОЙКИ =====
+   Чашки лежат в data/<регион>.js (europe.js, asia.js, ...), подключены тегами <script> выше.
+   В каждой записи: name, series, country, photo (только имя файла), note.
+   Папка для фото берётся из серии: images/<папка серии>/<photo>. */
 const SERIES = {
   "You Are Here": "you-are-here",
   "Being There":  "being-there",
   "Christmas":    "you-are-here-christmas"
 };
+const REGIONS = ["Europe", "Asia", "America", "Australia"];
 
-
-/* Четыре региона, в каждом свой массив чашек.
-   Сумма по региону = длина массива, общая сумма считается сама. */
-const COLLECTION = {
-  Europe: [
-    { name: "England", series: "You Are Here", country: "England", photo: "england.webp", note: "" },
-    { name: "Bordeaux", series: "You Are Here", country: "France", photo: "bordeaux.webp", note: "" },
-    { name: "Bayonne", series: "You Are Here", country: "France", photo: "bayonne.webp", note: "" },
-    { name: "Bayonne", series: "You Are Here", country: "France", photo: "bayonne.webp", note: "" },
-    { name: "Paris", series: "You Are Here", country: "France", photo: "paris.webp", note: "" },
-    { name: "Germany", series: "Christmas",  country: "Germany", photo: "germany.webp",     note: "" },
-    { name: "Heidelberg", series: "You Are Here",  country: "Germany", photo: "heidelberg.webp",     note: "" },
-    { name: "Köln", series: "You Are Here",  country: "Germany", photo: "koln.webp",     note: "" },
-    { name: "Leipzig", series: "You Are Here",  country: "Germany", photo: "leipzig.webp",     note: "" },
-    { name: "Stuttgart", series: "You Are Here",  country: "Germany", photo: "istanbul.webp",     note: "" },
-    { name: "Hungary", series: "Christmas",  country: "Hungary", photo: "hungary.webp",     note: "" },
-    { name: "Luxembourg", series: "You Are Here", country: "Luxembourg",  photo: "luxembourg.webp", note: "" },
-    { name: "Monaco", series: "You Are Here", country: "Monaco",  photo: "monaco.webp", note: "" },
-    { name: "Netherlands", series: "You Are Here", country: "Netherlands", photo: "netherlands.webp", note: "" },
-    { name: "Eindhoven", series: "You Are Here", country: "Netherlands", photo: "eindhoven.webp", note: "" },
-    { name: "Rotterdam", series: "You Are Here", country: "Netherlands", photo: "rotterdam.webp", note: "" },
-    { name: "Krakow", series: "You Are Here", country: "Poland",  photo: "krakow.webp", note: "" },
-    { name: "Warsaw", series: "You Are Here", country: "Poland",  photo: "warsaw.webp", note: "" },
-    { name: "Wroclaw", series: "You Are Here", country: "Poland",  photo: "wroclaw.webp", note: "" },
-    { name: "Moscow", series: "You Are Here", country: "Russia",  photo: "moscow.webp", note: "" },
-    { name: "Slovakia", series: "You Are Here", country: "Slovakia",  photo: "slovakia.webp", note: "" },
-    { name: "Spain", series: "You Are Here", country: "Spain",  photo: "spain.webp", note: "" },
-    { name: "Sweden", series: "You Are Here", country: "Sweden",  photo: "sweden.webp", note: "" },
-    { name: "Stockholm", series: "You Are Here", country: "Sweden",  photo: "stockholm.webp", note: "" },
-    { name: "Bursa", series: "You Are Here", country: "Turkey",  photo: "bursa.webp", note: "" },
-    { name: "Istanbul", series: "You Are Here", country: "Turkey",  photo: "istanbul.webp", note: "" },
-],
-  Asia: [
-    { name: "UAE",      series: "You Are Here",  country: "UAE", photo: "abu-dhabi.webp", note: "" },
-    { name: "Abu Dhabi",      series: "You Are Here",  country: "UAE", photo: "abu-dhabi.webp", note: "" },
-    { name: "Qatar",      series: "You Are Here",  country: "Qatar", photo: "qatar.webp", note: "" },
-    { name: "Hội An",      series: "You Are Here",  country: "Vietnam", photo: "hoi-an.webp", note: "" }
-    
-  ],
-  America: [
-    { name: "New Orlean",   series: "You Are Here",  country: "USA", photo: "new-orleans.webp", note: "" }
-  ],
-  Australia: [
-    { name: "Australia",      series: "You Are Here",  country: "Australia", photo: "australia.webp", note: "" },
-    { name: "Australia",      series: "Being There",  country: "Australia", photo: "australia.webp", note: "" }
-  ]
-};
-			
-
-
-// плоский список, в каждую чашку добавляется её регион
-const MUGS = Object.entries(COLLECTION).flatMap(([region, list]) => list.map(m => ({ ...m, region })));
+// все чашки одним списком, регион берётся из того, в какой массив запись попала
+const MUGS = REGIONS.flatMap(region => (window.MUGS_DATA?.[region] || []).map(m => ({ ...m, region })));
 
 const $ = s => document.querySelector(s);
 const grid = $("#grid"), chips = $("#chips"), dlg = $("#dlg");
@@ -158,7 +117,7 @@ function img(m){
 function buildStats(){
   const stats = $("#stats");
   stats.innerHTML = "";
-  const items = [["Все", MUGS.length], ...Object.entries(COLLECTION).map(([r, l]) => [r, l.length])];
+  const items = [["Все", MUGS.length], ...REGIONS.map(r => [r, MUGS.filter(m => m.region === r).length])];
   items.forEach(([label, n]) => {
     const b = document.createElement("button");
     b.className = "stat"; b.type = "button";
@@ -219,7 +178,15 @@ function open(m){
     if (!v) return;
     const p = document.createElement("p"); p.textContent = k + ": " + v; t.append(p);
   });
-  if (m.note){ const p = document.createElement("p"); p.className = "note"; p.textContent = m.note; t.append(p); }
+  if (m.note && m.note.length){
+  if (Array.isArray(m.note)){
+    const ul = document.createElement("ul"); ul.className = "note";
+    m.note.forEach(n => { const li = document.createElement("li"); li.textContent = n; ul.append(li); });
+    t.append(ul);
+  } else {
+    const p = document.createElement("p"); p.className = "note"; p.textContent = m.note; t.append(p);
+  }
+}
   const x = document.createElement("button"); x.className = "close"; x.textContent = "Закрыть";
   x.onclick = () => dlg.close();
   t.append(x);
@@ -230,6 +197,8 @@ dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
 $("#q").addEventListener("input", render);
 buildStats(); buildChips(); render();
+const missing = REGIONS.filter(r => !window.MUGS_DATA?.[r]);
+if (missing.length) $("#count").textContent += ". Не найдены файлы данных: " + missing.map(r => "data/" + r.toLowerCase() + ".js").join(", ");
 </script>
 </body>
 </html>
