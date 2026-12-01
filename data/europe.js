@@ -68,11 +68,26 @@ MUGS_DATA.Europe = [
   /* germany */
   { name: "Germany", series: "Christmas", country: "Germany", photo: "germany.webp", note: "" },
   { name: "Hamburg", series: "You Are Here", country: "Germany", photo: "hamburg.webp", note: "" },
-  { name: "Berlin", series: "You Are Here", country: "Germany", photo: "berlin.webp", note: "" },
+  { 
+    name: "Berlin", series: "You Are Here", country: "Germany", photo: "berlin.webp", 
+    note: [
+      "Reichstag building – a historical edifice where Bundestag (German parliament) meets",
+      "Fernsehturm Berlin – television tower built between 1965 and 1969. It is the tallest structure in Germany and it has become one of the most recognizable symbols of Berlin. Interesting detail – the sphere is a visitor platform and a restaurant which makes the full turn every 30 minutes.",
+      "Brandenburg Gate – a historical monument built in 18th century",
+      "Berlin Wall – a barrier built by GDR(German Democratic Republic) dividing Berlin between 1961 and 1989.",
+    ]
+  },
   { name: "Frankfurt", series: "You Are Here", country: "Germany", photo: "frankfurt.webp", note: "" },
   { name: "Heidelberg", series: "You Are Here", country: "Germany", photo: "heidelberg.webp", note: "" },
   { name: "Köln", series: "You Are Here", country: "Germany", photo: "koln.webp", note: "" },
-  { name: "Leipzig", series: "You Are Here", country: "Germany", photo: "leipzig.webp", note: "" },
+  { 
+    name: "Leipzig", series: "You Are Here", country: "Germany", photo: "leipzig.webp", 
+    note: [
+      "Bundesverwaltungsgericht – Federal Administrative Court – one of the five federal supreme courts of Germany. It serves to resolve administrative law cases between the state and citizens (being their last resort).",
+      "Völkerschlachtdenkmal (Völki) – Monument to the Battle of the Nations commemorating the Battle of Leipzig (1813), which ended with the defeat of Napoleon. It was another important step taken by the Sixth Coalition to end the war.",
+      "Violin – Johann Sebastian Bach worked in Leipzig from 1723 to 1750; the composer Richard Wagner was born in Leipzig in 1813;",
+    ] 
+  },
   { name: "Munchen", series: "You Are Here", country: "Germany", photo: "munchen.webp", note: "" },
   { name: "Nurnberg", series: "You Are Here", country: "Germany", photo: "nurnberg.webp", note: "" },
   { 
