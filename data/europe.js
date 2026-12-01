@@ -85,12 +85,41 @@ MUGS_DATA.Europe = [
   { name: "Lisboa", series: "You Are Here", country: "Portugal", photo: "lisboa.webp", note: "" },
   { name: "Moscow", series: "You Are Here", country: "Russia", photo: "moscow.webp", note: "" },
   { name: "St. Petersburg", series: "You Are Here", country: "Russia", photo: "st-petersburg.webp", note: "" },
-  { name: "Slovakia", series: "You Are Here", country: "Slovakia", photo: "slovakia.webp", note: "" },
-  { name: "Spain", series: "You Are Here", country: "Spain", photo: "spain.webp", note: "" },
+  { 
+    name: "Slovakia", series: "You Are Here", country: "Slovakia", photo: "slovakia.webp", 
+    note: [
+      "Bratislava Castle – the castle in Bratislava, the capital of Slovakia.",
+      "The Slovak National Uprising Bridge in Bratislava, a.k.a. Nový most (“New Bridge”)",
+      "Tatra chamois – is a subspecies of the chamois, which in its turn is a species of goat-antelope native to mountains in Europe.",
+    ] 
+  },
+  { 
+    name: "Spain", series: "You Are Here", country: "Spain", photo: "spain.webp", 
+    note: [
+      "lots of sun",
+      "sea, ocean, beaches and palm trees",
+      "soccer (it is called football in Europe)",
+      "Flamenco – which is not just the dance but a set of music traditions of Southern Spain.",
+    ]
+  },
   { name: "Barcelona", series: "You Are Here", country: "Spain", photo: "barcelona.webp", note: "" },
   { name: "Madrid", series: "You Are Here", country: "Spain", photo: "madrid.webp", note: "" },
-  { name: "Sweden", series: "You Are Here", country: "Sweden", photo: "sweden.webp", note: "" },
+
+
+  { 
+    name: "Sweden", series: "You Are Here", country: "Sweden", photo: "sweden.webp", 
+    note: [
+      "Stockholm Palace or the Royal Palace – an official residence of the Swedish monarch – built between 1697 and 1760 in Italian Baroque style on the remains of the “Tre Kronor” castle which was burned down in 1697",
+      "The Baltic Salmon – a geographically isolated group of the Atlantic Salmon family. Salmon fishing is very popular in Sweden.",
+      "Viking and Vasa ships",
+      "Stockholm Old Town",
+      "moose",
+      "a Dalecarlian horse or Dala horse – a traditional carved, painted wooden statue of a horse originating in the Swedish province of Dalarna",
+      "Stockholm City Hall is the seat of Stockholm Municipality and also hosts the Nobel Prize award ceremony each year.",
+    ]
+  },
   { name: "Stockholm", series: "You Are Here", country: "Sweden", photo: "stockholm.webp", note: "" },
+
   { name: "Basel", series: "You Are Here", country: "Switzerland", photo: "basel.webp", note: "" },
   
   /* turkey */
