@@ -41,7 +41,16 @@ MUGS_DATA.Europe = [
   /* france */
   
   { name: "France", series: "You Are Here", country: "France", photo: "france.webp", note: "" },
-  { name: "Bayonne", series: "You Are Here", country: "France", photo: "bayonne.webp", note: "" },
+  { 
+    name: "Bayonne", series: "You Are Here", country: "France", photo: "bayonne.webp", 
+    note: [
+      "Hôtel de Ville de Bayonne – Théâtre Michel-Portal (city hall and theatre) is a neo-classical style building built between 1837 and 1842. There are six statues on the top of the facade representing the economic and artistic activities of the city at that time: navigation, astronomy, industry, art, commerce, and agriculture. I have to say that the designers didn’t do the best job depicting the building. For instance, the number of windows does not match.",
+      "The Fêtes de Bayonne is a feria that lasts for 5 days. As with any other feria, it means bullfights, bull running in the streets, outdoor bars, and music. The very first “Fêtes de Bayonne,” called “The Big Summer Festival,” took place on July 13, 1932, in an attempt to replicate an equivalent activity in Pamplona, well-known for its street running of the bulls. You can see participants of the feria on the front of the mug. Similarly to Pamplona, they are wearing white clothes with a red scarf and a red belt.",
+      "Piment d’Espelette (Espelette pepper) is a variety of chili pepper that is grown in the communities neighboring Bayonne. Introduced to France in 16th, this pepper replaced the black pepper and became a traditional element in Basque cuisine.",
+      "Bayonne is known for its fine chocolates, produced here for many centuries. This is probably why it is considered the Chocolate Capital of France.",
+      "The typical “French beret” is a.k.a. Basque-style beret. It used to be the traditional headwear of Aragonese and Navarrian shepherds from the Ansó and Roncal valleys of the Pyrenees. The commercial production of Basque-style berets began the Oloron-Sainte-Marie somewhere in the 17th century.",
+    ] 
+  },
   { name: "Bordeaux", series: "You Are Here", country: "France", photo: "bordeaux.webp", note: "" },
   { 
     name: "Paris", series: "You Are Here", country: "France", photo: "paris.webp", 
@@ -146,7 +155,10 @@ MUGS_DATA.Europe = [
   },
   { name: "Stockholm", series: "You Are Here", country: "Sweden", photo: "stockholm.webp", note: "" },
 
-  { name: "Basel", series: "You Are Here", country: "Switzerland", photo: "basel.webp", note: "" },
+  { 
+    name: "Basel", series: "You Are Here", country: "Switzerland", photo: "basel.webp", 
+    note: "Most of the mug’s design is dedicated to the city views, as seen from the Rhine river. Clown’s mask is probably the most striking element on the mug. It is symbolizing the Carnival of Basel, which is the biggest carnival in Switzerland, held between February and March. The mask in question, known as a Larve, is an important part of the participants’ costumes since it is considered inappropriate and a breach of protocol to identify oneself by removing the mask."
+   },
   
   /* turkey */
   { name: "Antalya", series: "You Are Here", country: "Turkey", photo: "antalya.webp", note: "" },
