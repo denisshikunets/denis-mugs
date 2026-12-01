@@ -1,11 +1,12 @@
 window.MUGS_DATA = window.MUGS_DATA || {};
 MUGS_DATA.Europe = [
   { 
-    name: "Andorra", 
-    series: "You Are Here", 
-    country: "Andorra", 
-    photo: "andorra.webp", 
+    name: "Andorra", series: "You Are Here", country: "Andorra", photo: "andorra.webp", 
     note: "The design of the mug makes an emphasis on “things to do” when visiting the country. Since Andorra is a mountainous country, it became a major ski resort in Europe, with tourists coming from France, Spain, and even the UK. Once the snow melts, the resorts make the switch to mountain biking. In both cases, you’re guaranteed to have an amazing time." 
+  },
+  { 
+    name: "Vienna",  series: "You Are Here", country: "Austria", photo: "vienna.webp", 
+    note: "" 
   },
   { 
     name: "Belgium", 
@@ -35,19 +36,37 @@ MUGS_DATA.Europe = [
     ] 
   },
   { name: "England", series: "You Are Here", country: "England", photo: "england.webp", note: "" },
+  { name: "London", series: "You Are Here", country: "England", photo: "london.webp", note: "" },
   { name: "Bordeaux", series: "You Are Here", country: "France", photo: "bordeaux.webp", note: "" },
   { name: "France", series: "You Are Here", country: "France", photo: "france.webp", note: "" },
   { name: "Bayonne", series: "You Are Here", country: "France", photo: "bayonne.webp", note: "" },
   { name: "Paris", series: "You Are Here", country: "France", photo: "paris.webp", note: "" },
+
+  /* germany */
   { name: "Germany", series: "Christmas", country: "Germany", photo: "germany.webp", note: "" },
   { name: "Hamburg", series: "You Are Here", country: "Germany", photo: "hamburg.webp", note: "" },
+  { name: "Berlin", series: "You Are Here", country: "Germany", photo: "berlin.webp", note: "" },
+  { name: "Frankfurt", series: "You Are Here", country: "Germany", photo: "frankfurt.webp", note: "" },
   { name: "Heidelberg", series: "You Are Here", country: "Germany", photo: "heidelberg.webp", note: "" },
   { name: "Köln", series: "You Are Here", country: "Germany", photo: "koln.webp", note: "" },
   { name: "Leipzig", series: "You Are Here", country: "Germany", photo: "leipzig.webp", note: "" },
+  { name: "Munchen", series: "You Are Here", country: "Germany", photo: "munchen.webp", note: "" },
+  { name: "Nurnberg", series: "You Are Here", country: "Germany", photo: "nurnberg.webp", note: "" },
   { name: "Stuttgart", series: "You Are Here", country: "Germany", photo: "stuttgart.webp", note: "" },
+
+  /* greece */
   { name: "Athens", series: "You Are Here", country: "Greece", photo: "athens.webp", note: "" },
+  { name: "Corfu", series: "You Are Here", country: "Greece", photo: "corfu.webp", note: "" },
+  { name: "Mykonos", series: "You Are Here", country: "Greece", photo: "mykonos.webp", note: "" },
+
   { name: "Hungary", series: "Christmas", country: "Hungary", photo: "hungary.webp", note: "" },
   { name: "Budapest", series: "You Are Here", country: "Hungary", photo: "budapest.webp", note: "" },
+
+  /* italy */
+  { name: "Italy", series: "You Are Here", country: "Italy", photo: "italy.webp", note: "" },
+  { name: "Bergamo", series: "You Are Here", country: "Italy", photo: "bergamo.webp", note: "" },
+  { name: "Milan", series: "You Are Here", country: "Italy", photo: "milan.webp", note: "" },
+
   { name: "Luxembourg", series: "You Are Here", country: "Luxembourg", photo: "luxembourg.webp", note: "" },
   { name: "Monaco", series: "You Are Here", country: "Monaco", photo: "monaco.webp", note: "" },
   { name: "Netherlands", series: "You Are Here", country: "Netherlands", photo: "netherlands.webp", note: "" },
@@ -58,11 +77,18 @@ MUGS_DATA.Europe = [
   { name: "Wroclaw", series: "You Are Here", country: "Poland", photo: "wroclaw.webp", note: "" },
   { name: "Lisboa", series: "You Are Here", country: "Portugal", photo: "lisboa.webp", note: "" },
   { name: "Moscow", series: "You Are Here", country: "Russia", photo: "moscow.webp", note: "" },
+  { name: "St. Petersburg", series: "You Are Here", country: "Russia", photo: "st-petersburg.webp", note: "" },
   { name: "Slovakia", series: "You Are Here", country: "Slovakia", photo: "slovakia.webp", note: "" },
   { name: "Spain", series: "You Are Here", country: "Spain", photo: "spain.webp", note: "" },
+  { name: "Barcelona", series: "You Are Here", country: "Spain", photo: "barcelona.webp", note: "" },
   { name: "Madrid", series: "You Are Here", country: "Spain", photo: "madrid.webp", note: "" },
   { name: "Sweden", series: "You Are Here", country: "Sweden", photo: "sweden.webp", note: "" },
   { name: "Stockholm", series: "You Are Here", country: "Sweden", photo: "stockholm.webp", note: "" },
+  { name: "Basel", series: "You Are Here", country: "Switzerland", photo: "basel.webp", note: "" },
+  
+  /* turkey */
+  { name: "Antalya", series: "You Are Here", country: "Turkey", photo: "antalya.webp", note: "" },
+  { name: "Bodrum", series: "You Are Here", country: "Turkey", photo: "bodrum.webp", note: "" },
   { name: "Bursa", series: "You Are Here", country: "Turkey", photo: "bursa.webp", note: "" },
   { name: "Istanbul", series: "You Are Here", country: "Turkey", photo: "istanbul.webp", note: "" },
 ];
@@ -70,34 +96,12 @@ MUGS_DATA.Europe = [
 /*
 
 
-st peterbourgh
-melbourne
 
-mykonos
-vienna
-jordan
-barcelona
-berlin
-brisbaine
-italy
-munchen
-new york
-frankfurt
-nurnberg
-seattle
-miami
-london
-ohio
-basel
-corfu
-bodrum
-antalya
-hawaii (being)
-dubai
-bergamo
-california (being)
-milan
-minnesota(being)
-chicago(being)
+
+
+
+
+
+
 
 */

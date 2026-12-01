@@ -1,5 +1,6 @@
 window.MUGS_DATA = window.MUGS_DATA || {};
 MUGS_DATA.Asia = [
+  { name: "Jordan", series: "You Are Here", country: "Jordan", photo: "jordan.webp", note: "" },
   { name: "UAE", series: "You Are Here", country: "UAE", photo: "abu-dhabi.webp", note: "" },
   { 
     name: "Abu Dhabi", 
@@ -8,6 +9,7 @@ MUGS_DATA.Asia = [
     photo: "abu-dhabi.webp", 
     note: "There’s Sheikh Zayed Bridge on the front with the city skyline in the background."
   },
+  { name: "Dubai", series: "You Are Here", country: "UAE", photo: "dubai.webp", note: "" },
   { name: "Qatar", series: "You Are Here", country: "Qatar", photo: "qatar.webp", note: "" },
   { name: "Hội An", series: "You Are Here", country: "Vietnam", photo: "hoi-an.webp", note: "" },
 ];
