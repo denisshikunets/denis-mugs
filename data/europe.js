@@ -128,7 +128,14 @@ MUGS_DATA.Europe = [
   },
 
   /* poland */
-  { name: "Krakow", series: "You Are Here", country: "Poland", photo: "krakow.webp", note: "" },
+  { 
+    name: "Krakow", series: "You Are Here", country: "Poland", photo: "krakow.webp", 
+    note: [
+      "Kraków Cloth Hall – was once a major centre of international trade. It is listed as a UNESCO World Heritage Site since 1978.",
+      "St. Mary’s Basilica – one of the best examples of Polish Gothic architecture. Probably the most interesting detail here – its towers are of a different design and height.",
+      "Kraków Barbican – a fortified outpost once connected to the city walls",
+    ]
+  },
   { name: "Warsaw", series: "You Are Here", country: "Poland", photo: "warsaw.webp", note: "" },
   { name: "Wroclaw", series: "You Are Here", country: "Poland", photo: "wroclaw.webp", note: "" },
 
