@@ -37,10 +37,24 @@ MUGS_DATA.Europe = [
   },
   { name: "England", series: "You Are Here", country: "England", photo: "england.webp", note: "" },
   { name: "London", series: "You Are Here", country: "England", photo: "london.webp", note: "" },
-  { name: "Bordeaux", series: "You Are Here", country: "France", photo: "bordeaux.webp", note: "" },
+
+  /* france */
+  
   { name: "France", series: "You Are Here", country: "France", photo: "france.webp", note: "" },
   { name: "Bayonne", series: "You Are Here", country: "France", photo: "bayonne.webp", note: "" },
-  { name: "Paris", series: "You Are Here", country: "France", photo: "paris.webp", note: "" },
+  { name: "Bordeaux", series: "You Are Here", country: "France", photo: "bordeaux.webp", note: "" },
+  { 
+    name: "Paris", series: "You Are Here", country: "France", photo: "paris.webp", 
+    note: [
+      "Arc de Triomphe de l’Étoile",
+      "Eiffel Tower",
+      "Notre Dame de Paris",
+      "Pont Alexandre III",
+      "Musée de l’Armée (Army Museum)",
+      "Baguette",
+      "Eclair",
+    ] 
+  },
 
   /* germany */
   { name: "Germany", series: "Christmas", country: "Germany", photo: "germany.webp", note: "" },
@@ -76,12 +90,24 @@ MUGS_DATA.Europe = [
 
   { name: "Luxembourg", series: "You Are Here", country: "Luxembourg", photo: "luxembourg.webp", note: "" },
   { name: "Monaco", series: "You Are Here", country: "Monaco", photo: "monaco.webp", note: "" },
+
+  /* netherlands */
   { name: "Netherlands", series: "You Are Here", country: "Netherlands", photo: "netherlands.webp", note: "" },
   { name: "Eindhoven", series: "You Are Here", country: "Netherlands", photo: "eindhoven.webp", note: "" },
-  { name: "Rotterdam", series: "You Are Here", country: "Netherlands", photo: "rotterdam.webp", note: "" },
+  { 
+    name: "Rotterdam", series: "You Are Here", country: "Netherlands", photo: "rotterdam.webp", 
+    note: [
+      "The Erasmus Bridge – the 2,631 ft (802m long) bridge across the New Meuse completed in 1996. Due to asymmetrical shape of it’s main pylon, the bridge earned it’s nickname “The Swan”",
+      "City Skyline",
+      "soccer ball – for Feyenoord Rotterdam I believe – a professional soccer club which has a huge national support. Club’s golden era werr 1960’s-70’s when it won six league titles, two European trophies, and an Intercontinental Cup. After financial problems and lack of results in 2000’s, the club, it’s seems is aiming to revive.",
+    ] 
+  },
+
+  /* poland */
   { name: "Krakow", series: "You Are Here", country: "Poland", photo: "krakow.webp", note: "" },
   { name: "Warsaw", series: "You Are Here", country: "Poland", photo: "warsaw.webp", note: "" },
   { name: "Wroclaw", series: "You Are Here", country: "Poland", photo: "wroclaw.webp", note: "" },
+
   { name: "Lisboa", series: "You Are Here", country: "Portugal", photo: "lisboa.webp", note: "" },
   { name: "Moscow", series: "You Are Here", country: "Russia", photo: "moscow.webp", note: "" },
   { name: "St. Petersburg", series: "You Are Here", country: "Russia", photo: "st-petersburg.webp", note: "" },
