@@ -1,6 +1,19 @@
 window.MUGS_DATA = window.MUGS_DATA || {};
 MUGS_DATA.Europe = [
-  { name: "Belgium", series: "You Are Here", country: "Belgium", photo: "belgium.webp", note: "" },
+  { 
+    name: "Andorra", 
+    series: "You Are Here", 
+    country: "Andorra", 
+    photo: "andorra.webp", 
+    note: "The design of the mug makes an emphasis on “things to do” when visiting the country. Since Andorra is a mountainous country, it became a major ski resort in Europe, with tourists coming from France, Spain, and even the UK. Once the snow melts, the resorts make the switch to mountain biking. In both cases, you’re guaranteed to have an amazing time." 
+  },
+  { 
+    name: "Belgium", 
+    series: "You Are Here", 
+    country: "Belgium", 
+    photo: "belgium.webp", 
+    note: "" 
+  },
   { 
     name: "Czech Republic", 
     series: "You Are Here", 
@@ -23,7 +36,7 @@ MUGS_DATA.Europe = [
   },
   { name: "England", series: "You Are Here", country: "England", photo: "england.webp", note: "" },
   { name: "Bordeaux", series: "You Are Here", country: "France", photo: "bordeaux.webp", note: "" },
-  { name: "Bayonne", series: "You Are Here", country: "France", photo: "bayonne.webp", note: "" },
+  { name: "France", series: "You Are Here", country: "France", photo: "france.webp", note: "" },
   { name: "Bayonne", series: "You Are Here", country: "France", photo: "bayonne.webp", note: "" },
   { name: "Paris", series: "You Are Here", country: "France", photo: "paris.webp", note: "" },
   { name: "Germany", series: "Christmas", country: "Germany", photo: "germany.webp", note: "" },
@@ -43,6 +56,7 @@ MUGS_DATA.Europe = [
   { name: "Krakow", series: "You Are Here", country: "Poland", photo: "krakow.webp", note: "" },
   { name: "Warsaw", series: "You Are Here", country: "Poland", photo: "warsaw.webp", note: "" },
   { name: "Wroclaw", series: "You Are Here", country: "Poland", photo: "wroclaw.webp", note: "" },
+  { name: "Lisboa", series: "You Are Here", country: "Portugal", photo: "lisboa.webp", note: "" },
   { name: "Moscow", series: "You Are Here", country: "Russia", photo: "moscow.webp", note: "" },
   { name: "Slovakia", series: "You Are Here", country: "Slovakia", photo: "slovakia.webp", note: "" },
   { name: "Spain", series: "You Are Here", country: "Spain", photo: "spain.webp", note: "" },
@@ -56,8 +70,34 @@ MUGS_DATA.Europe = [
 /*
 
 
+st peterbourgh
+melbourne
 
-
-lisboa
+mykonos
+vienna
+jordan
+barcelona
+berlin
+brisbaine
+italy
+munchen
+new york
+frankfurt
+nurnberg
+seattle
+miami
+london
+ohio
+basel
+corfu
+bodrum
+antalya
+hawaii (being)
+dubai
+bergamo
+california (being)
+milan
+minnesota(being)
+chicago(being)
 
 */
