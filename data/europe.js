@@ -64,6 +64,7 @@ MUGS_DATA.Europe = [
       "Eclair",
     ] 
   },
+  { name: "Toulouse", series: "You Are Here", country: "France", photo: "toulouse.webp", note: "" },
 
   /* germany */
   { name: "Germany", series: "Christmas", country: "Germany", photo: "germany.webp", note: "" },
